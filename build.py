@@ -181,7 +181,7 @@ HOME = f'''<section class="hero">
 
 <section id="about">
   <div class="container about-grid">
-    <div class="reveal"><img src="images/felicitation-2.jpg" alt="కళ్యాణమస్తు అధ్యక్షులు ముద్దం వాసు గారికి సన్మానం" loading="lazy"></div>
+    <div class="reveal"><img src="images/vasu-felicitation-b.jpg" alt="కళ్యాణమస్తు అధ్యక్షులు ముద్దం వాసు గారికి సన్మానం" loading="lazy"></div>
     <div class="about-text reveal">
       <span class="section-head" style="margin:0;text-align:left"><span class="kicker">About Us</span></span>
       <h3>మా గురించి</h3>
@@ -212,7 +212,7 @@ HOME = f'''<section class="hero">
   <div class="container leader">
     <div class="leader-photos reveal">
       <img src="images/vasu-portrait.jpg" alt="ముద్దం వాసు గారు" loading="lazy">
-      <img src="images/felicitation-1.jpg" alt="ముద్దం వాసు గారికి సన్మానం" loading="lazy">
+      <img src="images/vasu-felicitation-a.jpg" alt="ముద్దం వాసు గారికి సన్మానం" loading="lazy">
     </div>
     <div class="reveal">
       <span class="section-head" style="margin:0;text-align:left"><span class="kicker">Founder &amp; President</span></span>
@@ -344,10 +344,10 @@ GALLERY = f'''<section class="page-banner"><div class="container"><h1>Gallery</h
     </div>
     <div class="gallery">
       <figure class="reveal"><img src="images/anniversary-banner.jpg" alt="కళ్యాణమస్తు 3వ వార్షికోత్సవ వేడుక" loading="lazy"><figcaption>3వ వార్షికోత్సవ వేడుక</figcaption></figure>
-      <figure class="reveal"><img src="images/felicitation-2.jpg" alt="ముద్దం వాసు గారికి సన్మానం" loading="lazy"><figcaption>సన్మాన కార్యక్రమం</figcaption></figure>
+      <figure class="reveal"><img src="images/vasu-felicitation-b.jpg" alt="ముద్దం వాసు గారికి సన్మానం" loading="lazy"><figcaption>సన్మాన కార్యక్రమం</figcaption></figure>
       <figure class="reveal"><img src="images/office.jpg" alt="జంగారెడ్డిగూడెం కళ్యాణమస్తు ఆఫీస్" loading="lazy"><figcaption>మా ఆఫీస్ – జె.పి. సెంటర్, జంగారెడ్డిగూడెం</figcaption></figure>
       <figure class="reveal"><img src="images/dattatreya-1.jpg" alt="శ్రీ దత్తాత్రేయ స్వామి" loading="lazy"><figcaption>శ్రీ దత్తాత్రేయ స్వామి వారి ఆశీస్సులు</figcaption></figure>
-      <figure class="reveal"><img src="images/felicitation-1.jpg" alt="ముద్దం వాసు గారికి శాలువా సన్మానం" loading="lazy"><figcaption>శాలువాతో సత్కారం</figcaption></figure>
+      <figure class="reveal"><img src="images/vasu-felicitation-a.jpg" alt="ముద్దం వాసు గారికి శాలువా సన్మానం" loading="lazy"><figcaption>శాలువాతో సత్కారం</figcaption></figure>
       <figure class="reveal"><img src="images/dattatreya-2.jpg" alt="దత్తాత్రేయ స్వామి పూజ" loading="lazy"><figcaption>దత్త పూజ</figcaption></figure>
     </div>
   </div>
