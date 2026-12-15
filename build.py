@@ -356,99 +356,49 @@ GALLERY = f'''<section class="page-banner"><div class="container"><h1>Gallery</h
 </section>'''
 
 # ---------------------------------------------------------------- CASTES
-# Andhra Pradesh & Telangana castes and sub-castes for the registration form.
-# Each group: (English name, Telugu name, [(sub-caste English, sub-caste Telugu), ...])
+# Main popular castes of Andhra Pradesh & Telangana for the registration form.
+# Each entry: (English, Telugu). Edit this list to add or rename castes.
 CASTES = [
-    ("Brahmin", "బ్రాహ్మణ", [
-        ("Vaidiki", "వైదికి"), ("Niyogi", "నియోగి"), ("Aruvela Niyogi", "ఆరువేల నియోగి"),
-        ("Velanadu", "వెలనాడు"), ("Mulakanadu", "ములకనాడు"), ("Telaganya", "తెలగాణ్య"),
-        ("Kasalanadu", "కాసలనాడు"), ("Pakanadu", "పాకనాడు"), ("Dravida", "ద్రావిడ"),
-        ("Karnakamma", "కర్ణకమ్మ"), ("Nandavarika", "నందవరీక"), ("Golconda Vyapari", "గోల్కొండ వ్యాపారి"),
-        ("Madhwa", "మాధ్వ"), ("Smartha", "స్మార్త"), ("Srivaishnava", "శ్రీవైష్ణవ"),
-    ]),
-    ("Kshatriya / Raju", "క్షత్రియ / రాజు", [
-        ("Raju (Kshatriya)", "రాజు (క్షత్రియ)"), ("Suryavamsi", "సూర్యవంశి"), ("Chandravamsi", "చంద్రవంశి"),
-    ]),
-    ("Kamma", "కమ్మ", [
-        ("Kamma", "కమ్మ"), ("Kamma Chowdary", "కమ్మ చౌదరి"),
-    ]),
-    ("Reddy", "రెడ్డి", [
-        ("Reddy", "రెడ్డి"), ("Pakanati Reddy", "పాకనాటి రెడ్డి"), ("Motati Reddy", "మోటాటి రెడ్డి"),
-        ("Panta Reddy", "పంట రెడ్డి"), ("Desuri Reddy", "దేసూరి రెడ్డి"),
-    ]),
-    ("Velama", "వెలమ", [
-        ("Padmanayaka Velama", "పద్మనాయక వెలమ"), ("Velama Dora", "వెలమ దొర"),
-        ("Koppula Velama", "కొప్పుల వెలమ"), ("Polinati Velama", "పొలినాటి వెలమ"),
-    ]),
-    ("Kapu / Balija", "కాపు / బలిజ", [
-        ("Kapu", "కాపు"), ("Telaga", "తెలగ"), ("Balija", "బలిజ"), ("Ontari", "ఒంటరి"),
-        ("Munnuru Kapu", "మున్నూరు కాపు"), ("Turpu Kapu", "తూర్పు కాపు"), ("Gajula Balija", "గాజుల బలిజ"),
-        ("Naidu", "నాయుడు"),
-    ]),
-    ("Vysya", "వైశ్య", [
-        ("Arya Vysya", "ఆర్య వైశ్య"), ("Komati", "కోమటి"), ("Kalinga Vysya", "కళింగ వైశ్య"),
-        ("Beri Vysya", "బేరి వైశ్య"), ("Trivarnika Vysya", "త్రివర్ణిక వైశ్య"),
-    ]),
-    ("Viswabrahmin", "విశ్వబ్రాహ్మణ", [
-        ("Kamsali (Goldsmith)", "కంసాలి"), ("Kammari (Blacksmith)", "కమ్మరి"), ("Vadrangi (Carpenter)", "వడ్రంగి"),
-        ("Kanchari (Brass)", "కంచరి"), ("Silpi (Sculptor)", "శిల్పి"),
-    ]),
-    ("Yadava / Golla", "యాదవ / గొల్ల", [
-        ("Yadav", "యాదవ్"), ("Golla", "గొల్ల"), ("Kuruma", "కురుమ"), ("Kuruba", "కురుబ"),
-    ]),
-    ("Goud", "గౌడ", [
-        ("Goud", "గౌడ్"), ("Setti Balija", "శెట్టి బలిజ"), ("Gamalla", "గమళ్ల"), ("Idiga", "ఈడిగ"),
-        ("Srisayana", "శ్రీశయన"), ("Yata", "యాత"),
-    ]),
-    ("Padmasali / Weavers", "పద్మశాలి / చేనేత", [
-        ("Padmasali", "పద్మశాలి"), ("Devanga", "దేవాంగ"), ("Thogata", "తొగట"), ("Pattusali", "పట్టుశాలి"),
-        ("Kurni", "కుర్ని"), ("Swakulasali", "స్వకులసాలి"),
-    ]),
-    ("Mudiraj", "ముదిరాజ్", [
-        ("Mudiraj", "ముదిరాజ్"), ("Mutrasi", "ముత్రాసి"), ("Tenugollu", "తెనుగోళ్లు"),
-    ]),
-    ("Fishermen communities", "మత్స్యకార", [
-        ("Agnikula Kshatriya", "అగ్నికుల క్షత్రియ"), ("Vadabalija", "వాడబలిజ"), ("Gangaputra", "గంగపుత్ర"),
-        ("Besta", "బెస్త"), ("Pallekaru", "పల్లెకారు"),
-    ]),
-    ("Other BC communities", "ఇతర బీసీ కులాలు", [
-        ("Gavara", "గవర"), ("Kalinga", "కళింగ"), ("Segidi", "సెగిడి"), ("Perika", "పెరిక"),
-        ("Gandla / Telikula", "గాండ్ల / తెలికుల"), ("Uppara / Sagara", "ఉప్పర / సగర"), ("Vaddera", "వడ్డెర"),
-        ("Rajaka (Chakali)", "రజక (చాకలి)"), ("Nayee Brahmin", "నాయీ బ్రాహ్మణ"),
-        ("Kummari / Shalivahana", "కుమ్మరి / శాలివాహన"), ("Medari", "మేదరి"), ("Boya / Valmiki", "బోయ / వాల్మీకి"),
-        ("Bhatraju", "భట్రాజు"), ("Satani", "సాతాని"), ("Nagavasam", "నగవాసం"), ("Arekatika", "ఆరెకటిక"),
-        ("Kunchitiga", "కుంచిటిగ"), ("Dasari", "దాసరి"),
-    ]),
-    ("Lingayat / Veerashaiva", "లింగాయత్ / వీరశైవ", [
-        ("Lingayat", "లింగాయత్"), ("Veerashaiva", "వీరశైవ"), ("Jangam", "జంగం"),
-    ]),
-    ("Scheduled Castes", "షెడ్యూల్డ్ కులాలు", [
-        ("Mala", "మాల"), ("Madiga", "మాదిగ"), ("Adi Andhra", "ఆది ఆంధ్ర"), ("Adi Dravida", "ఆది ద్రావిడ"),
-        ("Relli", "రెల్లి"),
-    ]),
-    ("Scheduled Tribes", "షెడ్యూల్డ్ తెగలు", [
-        ("Lambada / Banjara / Sugali", "లంబాడ / బంజారా / సుగాలి"), ("Koya", "కోయ"), ("Yerukula", "ఎరుకల"),
-        ("Yanadi", "యానాది"), ("Gond", "గోండ్"), ("Chenchu", "చెంచు"), ("Konda Dora", "కొండ దొర"),
-        ("Savara", "సవర"),
-    ]),
-    ("Christian", "క్రైస్తవ", [
-        ("Christian – Roman Catholic", "రోమన్ కాథలిక్"), ("Christian – Protestant / CSI", "ప్రొటెస్టంట్ / CSI"),
-        ("Christian – Pentecost", "పెంతెకోస్తు"), ("Christian – Other", "ఇతర క్రైస్తవ"),
-    ]),
-    ("Muslim", "ముస్లిం", [
-        ("Muslim – Sunni", "సున్నీ"), ("Muslim – Shia", "షియా"), ("Dudekula", "దూదేకుల"),
-    ]),
+    ("Brahmin", "బ్రాహ్మణ"),
+    ("Kshatriya (Raju)", "క్షత్రియ (రాజు)"),
+    ("Kamma", "కమ్మ"),
+    ("Reddy", "రెడ్డి"),
+    ("Velama", "వెలమ"),
+    ("Kapu", "కాపు"),
+    ("Telaga", "తెలగ"),
+    ("Balija", "బలిజ"),
+    ("Munnuru Kapu", "మున్నూరు కాపు"),
+    ("Vysya (Komati)", "వైశ్య (కోమటి)"),
+    ("Viswabrahmin", "విశ్వబ్రాహ్మణ"),
+    ("Yadav (Golla)", "యాదవ (గొల్ల)"),
+    ("Kuruma", "కురుమ"),
+    ("Goud", "గౌడ"),
+    ("Setti Balija", "శెట్టి బలిజ"),
+    ("Padmasali", "పద్మశాలి"),
+    ("Devanga", "దేవాంగ"),
+    ("Mudiraj", "ముదిరాజ్"),
+    ("Agnikula Kshatriya", "అగ్నికుల క్షత్రియ"),
+    ("Gavara", "గవర"),
+    ("Turpu Kapu", "తూర్పు కాపు"),
+    ("Rajaka", "రజక"),
+    ("Nayee Brahmin", "నాయీ బ్రాహ్మణ"),
+    ("Kummari", "కుమ్మరి"),
+    ("Vaddera", "వడ్డెర"),
+    ("Uppara (Sagara)", "ఉప్పర (సగర)"),
+    ("Lingayat", "లింగాయత్"),
+    ("Mala", "మాల"),
+    ("Madiga", "మాదిగ"),
+    ("Lambada (Banjara)", "లంబాడ (బంజారా)"),
+    ("Christian", "క్రైస్తవ"),
+    ("Muslim", "ముస్లిం"),
 ]
 
 
 def caste_options():
     out = ['<option value="">– Select / ఎంచుకోండి –</option>',
            '<option value="కులం పట్టింపు లేదు (Caste No Bar)">Caste No Bar – కులం పట్టింపు లేదు</option>']
-    for en, te, subs in CASTES:
-        out.append(f'<optgroup label="{en} – {te}">')
-        for s_en, s_te in subs:
-            out.append(f'<option value="{te} – {s_te} ({s_en})">{s_en} – {s_te}</option>')
-        out.append('</optgroup>')
+    for en, te in CASTES:
+        out.append(f'<option value="{te} ({en})">{en} – {te}</option>')
     out.append('<option value="__other">Other / ఇతర కులం (type below)</option>')
     return "\n".join(out)
 
