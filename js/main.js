@@ -44,6 +44,14 @@
   // Registration form -> WhatsApp message
   var form = document.getElementById('register');
   if (form) {
+    var casteSel = form.elements.caste;
+    var otherField = document.getElementById('caste-other-field');
+    if (casteSel && otherField) {
+      casteSel.addEventListener('change', function () {
+        otherField.hidden = casteSel.value !== '__other';
+        if (!otherField.hidden) form.elements.casteOther.focus();
+      });
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
@@ -55,7 +63,8 @@
         'ఎవరి కోసం: ' + f['for'].value
       ];
       if (f.age.value) lines.push('వయస్సు: ' + f.age.value);
-      if (f.caste.value) lines.push('కులం: ' + f.caste.value);
+      var caste = f.caste.value === '__other' ? f.casteOther.value.trim() : f.caste.value;
+      if (caste) lines.push('కులం: ' + caste);
       if (f.place.value) lines.push('ఊరు: ' + f.place.value);
       if (f.message.value) lines.push('వివరాలు: ' + f.message.value);
       window.open('https://wa.me/919393933429?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
