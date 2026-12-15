@@ -27,6 +27,22 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
+  // Gallery category tabs
+  var tabs = document.querySelectorAll('.gallery-tabs .tab');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var f = tab.getAttribute('data-filter');
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-pressed', on);
+      });
+      document.querySelectorAll('.gallery figure').forEach(function (fig) {
+        fig.hidden = f !== 'all' && fig.getAttribute('data-cat') !== f;
+      });
+    });
+  });
+
   // Gallery lightbox
   var lb = document.querySelector('.lightbox');
   if (lb) {

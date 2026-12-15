@@ -315,6 +315,57 @@ SERVICES = '''<section class="page-banner"><div class="container"><h1>Our Servic
 </section>'''
 
 # ---------------------------------------------------------------- GALLERY
+# Photo categories: (key, tab label)
+GALLERY_CATS = [
+    ("events", "Events / కార్యక్రమాలు"),
+    ("leaders", "With Leaders / ప్రముఖులతో"),
+    ("news", "In the News / పత్రికల్లో"),
+    ("office", "Office & Blessings / ఆశీస్సులు"),
+]
+# Photos: (category, image path, caption)
+GALLERY_ITEMS = [
+    ("events", "images/anniversary-banner.jpg", "3వ వార్షికోత్సవ వేడుక"),
+    ("events", "images/gallery/event-01.jpg", "అసోసియేషన్ సభ్యులకు సన్మానం"),
+    ("events", "images/gallery/event-02.jpg", "సభ్యులకు జ్ఞాపికల ప్రదానం"),
+    ("events", "images/gallery/event-03.jpg", "మ్యారేజ్ మీడియేటర్లకు సత్కారం"),
+    ("events", "images/gallery/event-04.jpg", "సన్మాన కార్యక్రమం"),
+    ("events", "images/gallery/event-05.jpg", "అతిథులతో సన్మాన వేడుక"),
+    ("events", "images/gallery/event-06.jpg", "కళ్యాణమస్తు వేడుకలో సన్మానం"),
+    ("events", "images/vasu-felicitation-b.jpg", "ముద్దం వాసు గారికి సన్మానం"),
+    ("events", "images/vasu-felicitation-a.jpg", "శాలువాతో సత్కారం"),
+    ("leaders", "images/gallery/leaders-01.jpg", "ప్రముఖులతో ముద్దం వాసు గారు"),
+    ("leaders", "images/gallery/leaders-02.jpg", "అధికారులతో మర్యాదపూర్వక భేటీ"),
+    ("leaders", "images/gallery/leaders-03.jpg", "పుష్పగుచ్ఛంతో శుభాకాంక్షలు"),
+    ("leaders", "images/gallery/leaders-04.jpg", "పెద్దలకు పుష్పగుచ్ఛం అందజేత"),
+    ("leaders", "images/gallery/leaders-05.jpg", "ప్రముఖులతో ముద్దం వాసు గారు"),
+    ("leaders", "images/gallery/leaders-06.jpg", "జ్ఞాపిక అందజేత"),
+    ("leaders", "images/gallery/leaders-07.jpg", "నాయకులతో మర్యాదపూర్వక భేటీ"),
+    ("leaders", "images/gallery/leaders-08.jpg", "ప్రముఖులకు వినతి పత్రం అందజేత"),
+    ("leaders", "images/gallery/leaders-09.jpg", "నాయకులతో ముద్దం వాసు గారు"),
+    ("leaders", "images/gallery/leaders-10.jpg", "ప్రముఖులతో ముద్దం వాసు గారు"),
+    ("leaders", "images/gallery/leaders-11.jpg", "కార్యక్రమంలో ప్రముఖులతో"),
+    ("leaders", "images/gallery/leaders-12.jpg", "ప్రముఖులతో ఆత్మీయ కలయిక"),
+    ("leaders", "images/gallery/leaders-13.jpg", "మిత్రులతో ముద్దం వాసు గారు"),
+    ("news", "images/gallery/news-01.jpg", "ఆంధ్రప్రభ – కళ్యాణమస్తు కార్తీక వనభోజన మహోత్సవం"),
+    ("news", "images/gallery/news-02.jpg", "మ్యారేజ్ మీడియేటర్లకు ప్రత్యేక కార్పొరేషన్ ఏర్పాటు చేయాలి – ముద్దం వాసు"),
+    ("news", "images/gallery/news-03.jpg", "ఆంధ్రప్రభ – వృద్ధులు, దివ్యాంగుల పట్ల వివక్షత చూపరాదు"),
+    ("office", "images/office.jpg", "మా ఆఫీస్ – జె.పి. సెంటర్, జంగారెడ్డిగూడెం"),
+    ("office", "images/dattatreya-1.jpg", "శ్రీ దత్తాత్రేయ స్వామి వారి ఆశీస్సులు"),
+    ("office", "images/dattatreya-2.jpg", "దత్త పూజ"),
+]
+
+
+def gallery_html():
+    counts = {k: sum(1 for c, _, _ in GALLERY_ITEMS if c == k) for k, _ in GALLERY_CATS}
+    tabs = [f'<button class="tab active" type="button" data-filter="all" aria-pressed="true">All / అన్నీ <span>{len(GALLERY_ITEMS)}</span></button>']
+    tabs += [f'<button class="tab" type="button" data-filter="{k}" aria-pressed="false">{label} <span>{counts[k]}</span></button>'
+             for k, label in GALLERY_CATS]
+    figs = [f'      <figure data-cat="{c}"><img src="{src}" alt="{cap}" loading="lazy"><figcaption>{cap}</figcaption></figure>'
+            for c, src, cap in GALLERY_ITEMS]
+    return ('    <div class="gallery-tabs" role="toolbar" aria-label="Photo categories">\n      '
+            + "\n      ".join(tabs) + '\n    </div>\n    <div class="gallery">\n' + "\n".join(figs) + '\n    </div>')
+
+
 GALLERY = f'''<section class="page-banner"><div class="container"><h1>Gallery</h1><p>మా కార్యక్రమాలు – మధుర జ్ఞాపకాలు</p></div></section>
 
 <section>
@@ -344,14 +395,7 @@ GALLERY = f'''<section class="page-banner"><div class="container"><h1>Gallery</h
       <h2>ఫోటో గ్యాలరీ</h2>
       <div class="divider">✦</div>
     </div>
-    <div class="gallery">
-      <figure class="reveal"><img src="images/anniversary-banner.jpg" alt="కళ్యాణమస్తు 3వ వార్షికోత్సవ వేడుక" loading="lazy"><figcaption>3వ వార్షికోత్సవ వేడుక</figcaption></figure>
-      <figure class="reveal"><img src="images/vasu-felicitation-b.jpg" alt="ముద్దం వాసు గారికి సన్మానం" loading="lazy"><figcaption>సన్మాన కార్యక్రమం</figcaption></figure>
-      <figure class="reveal"><img src="images/office.jpg" alt="జంగారెడ్డిగూడెం కళ్యాణమస్తు ఆఫీస్" loading="lazy"><figcaption>మా ఆఫీస్ – జె.పి. సెంటర్, జంగారెడ్డిగూడెం</figcaption></figure>
-      <figure class="reveal"><img src="images/dattatreya-1.jpg" alt="శ్రీ దత్తాత్రేయ స్వామి" loading="lazy"><figcaption>శ్రీ దత్తాత్రేయ స్వామి వారి ఆశీస్సులు</figcaption></figure>
-      <figure class="reveal"><img src="images/vasu-felicitation-a.jpg" alt="ముద్దం వాసు గారికి శాలువా సన్మానం" loading="lazy"><figcaption>శాలువాతో సత్కారం</figcaption></figure>
-      <figure class="reveal"><img src="images/dattatreya-2.jpg" alt="దత్తాత్రేయ స్వామి పూజ" loading="lazy"><figcaption>దత్త పూజ</figcaption></figure>
-    </div>
+{gallery_html()}
   </div>
 </section>'''
 
